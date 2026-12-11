@@ -1,0 +1,102 @@
+.efficiency-page { min-height: calc(100vh - 82px); padding: 20px 24px 30px; background: #f8fafc; }
+.efficiency-content { display: grid; gap: 14px; }
+.efficiency-toolbar, .efficiency-toolbar > div, .efficiency-panel-heading, .efficiency-footer, .efficiency-footer > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.efficiency-toolbar > p { margin: 0; color: #778391; font-size: 12px; }
+.efficiency-toolbar > div > label select { min-height: 36px; padding: 0 10px; border: 1px solid #e3e8ee; border-radius: 7px; color: #596472; background: #fff; }
+.efficiency-toolbar button, .efficiency-panel-heading button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; color: #fff; background: #3214d5; font-size: 11px; font-weight: 700; }
+.efficiency-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.efficiency-metrics article, .efficiency-panel { min-width: 0; padding: 14px; border: 1px solid #e5e9ef; border-radius: 10px; background: #fff; }
+.efficiency-metrics article { display: grid; gap: 9px; }
+.efficiency-metrics article > span { color: #8993a0; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.efficiency-metrics article strong { color: #202733; font-size: 21px; }
+.efficiency-metrics article strong small { display: block; margin-top: 5px; color: #168c43; font-size: 10px; font-weight: 600; }
+.efficiency-metrics .reported-issues strong small { color: #cc6b19; }
+.efficiency-charts { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .8fr); gap: 12px; }
+.efficiency-panel-heading { margin-bottom: 12px; }
+.efficiency-panel-heading h2 { margin: 0; color: #252e39; font-size: 14px; }
+.efficiency-panel-heading > span { color: #8993a0; font-size: 10px; }
+.efficiency-legend, .distribution-legend { display: flex; flex-wrap: wrap; gap: 10px; color: #76818e; font-size: 10px; }
+.efficiency-legend span, .distribution-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.efficiency-legend i, .distribution-legend i { width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: #3214d5; }
+.efficiency-legend i.efficiency, .distribution-legend i.quick-turn { background: #38be78; }
+.distribution-legend i.maintenance { background: #ffad4d; }
+.distribution-legend i.inspection { background: #d84bcf; }
+.productivity-chart { width: 100%; height: auto; overflow: visible; }
+.efficiency-grid path { stroke: #edf0f4; stroke-width: 1; }
+.efficiency-grid text, .efficiency-days text { fill: #909aa6; font-size: 10px; text-anchor: middle; }
+.productivity-fill { fill: rgba(86, 69, 216, .1); }
+.productivity-line { fill: none; stroke: #5746d8; stroke-width: 3; }
+.efficiency-line { fill: none; stroke: #36b979; stroke-width: 2; }
+.productivity-dots circle { fill: #5746d8; }
+.productivity-fill { transform-origin: center bottom; animation: housekeeping-area-in 900ms ease-out both; }
+.productivity-line { stroke-dasharray: 900; stroke-dashoffset: 900; animation: housekeeping-chart-draw 1.4s ease-out forwards; }
+.task-status-bar > div > i { transform-origin: left center; animation: housekeeping-bar-in .8s ease-out both; }
+.distribution-donut { animation: housekeeping-donut-in .8s ease-out both; }
+@keyframes housekeeping-chart-draw { to { stroke-dashoffset: 0; } }
+@keyframes housekeeping-area-in { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes housekeeping-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes housekeeping-donut-in { from { opacity: 0; transform: scale(.75) rotate(-30deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+.task-status-chart { min-height: 210px; display: grid; align-content: center; gap: 20px; padding: 12px 6px; }
+.task-status-bar { display: grid; grid-template-columns: 88px minmax(0, 1fr) 25px; align-items: center; gap: 10px; color: #76818e; font-size: 11px; }
+.task-status-bar > div { height: 12px; overflow: hidden; border-radius: 8px; background: #edf0f4; }
+.task-status-bar > div > i { height: 100%; display: block; border-radius: inherit; }
+.task-status-bar > div > i.complete { background: #38be78; }
+.task-status-bar > div > i.progress { background: #5746d8; }
+.task-status-bar > div > i.pending { background: #ffad4d; }
+.task-status-bar strong { color: #34404c; text-align: right; }
+.distribution-content { min-height: 220px; display: grid; align-content: center; justify-items: center; gap: 16px; }
+.distribution-donut { width: 144px; height: 144px; border-radius: 50%; background: conic-gradient(#5746d8 0 42%, #38be78 42% 72%, #ffad4d 72% 88%, #d84bcf 88% 100%); position: relative; }
+.distribution-donut::after { position: absolute; inset: 27px; border-radius: 50%; background: #fff; content: ''; }
+.leaderboard-scroll { overflow-x: auto; }
+.leaderboard-scroll table { width: 100%; min-width: 600px; border-collapse: collapse; }
+.leaderboard-scroll th, .leaderboard-scroll td { padding: 9px 8px; border-bottom: 1px solid #edf0f4; color: #53606d; font-size: 11px; text-align: left; white-space: nowrap; }
+.leaderboard-scroll th { color: #8993a0; font-size: 9px; text-transform: uppercase; }
+.leaderboard-person { display: flex; align-items: center; gap: 8px; }
+.leaderboard-person > span { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; color: #3214d5; background: #eeeaff; font-weight: 700; }
+.leaderboard-person div { display: grid; gap: 3px; }
+.leaderboard-person strong { color: #34404c; font-size: 11px; }
+.leaderboard-person small { color: #909aa6; font-size: 9px; }
+.leaderboard-rating { color: #e5a62a; }
+.leaderboard-rating i { color: #d8dde3; font-style: normal; }
+.leaderboard-track { width: 82px; height: 6px; display: block; overflow: hidden; border-radius: 5px; background: #edf0f4; }
+.leaderboard-track i { height: 100%; display: block; border-radius: inherit; background: #36b979; }
+.efficiency-footer { color: #8b95a1; font-size: 10px; }
+.efficiency-footer label { display: inline-flex; align-items: center; gap: 5px; }
+.efficiency-footer button { width: 28px; height: 28px; border: 1px solid #e3e8ee; border-radius: 6px; color: #596472; background: #fff; }
+
+/* Professional operations report palette */
+.efficiency-page { background: #f4f6f8; }
+.efficiency-toolbar button, .efficiency-panel-heading button { background: #1f3a56; }
+.efficiency-toolbar button:hover, .efficiency-panel-heading button:hover { background: #152b41; }
+.efficiency-metrics article, .efficiency-panel { border-color: #dfe5ea; box-shadow: 0 7px 20px rgba(31, 58, 86, .05); }
+.efficiency-legend i, .distribution-legend i { background: #1f3a56; }
+.efficiency-legend i.efficiency, .distribution-legend i.quick-turn { background: #b38b59; }
+.distribution-legend i.maintenance { background: #7892a8; }
+.distribution-legend i.inspection { background: #5d7891; }
+.productivity-line { stroke: #1f3a56; }
+.efficiency-line { stroke: #b38b59; }
+.productivity-dots circle { fill: #b38b59; }
+.task-status-bar > div > i.complete { background: #b38b59; }
+.task-status-bar > div > i.progress { background: #1f3a56; }
+.task-status-bar > div > i.pending { background: #7892a8; }
+.distribution-donut { background: conic-gradient(#1f3a56 0 42%, #b38b59 42% 72%, #7892a8 72% 88%, #5d7891 88% 100%); }
+.leaderboard-person > span { color: #1f3a56; background: #eaf0f5; }
+.leaderboard-track i { background: #b38b59; }
+
+@media (prefers-reduced-motion: reduce) {
+  .productivity-fill, .productivity-line, .task-status-bar > div > i, .distribution-donut { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .efficiency-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .efficiency-charts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+  .efficiency-page { min-height: 0; padding: 14px; }
+  .efficiency-toolbar { align-items: flex-start; flex-direction: column; }
+  .efficiency-toolbar > div { width: 100%; justify-content: flex-end; }
+  .efficiency-panel-heading { align-items: flex-start; flex-direction: column; }
+  .efficiency-footer { align-items: flex-start; flex-direction: column; }
+}
+

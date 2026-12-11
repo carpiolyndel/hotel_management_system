@@ -1,0 +1,126 @@
+.analytics-page { min-height: calc(100vh - 82px); padding: 22px 28px 36px; }
+.analytics-content { width: min(100%, 1500px); display: grid; gap: 16px; margin: 0 auto; }
+.analytics-toolbar { display: flex; align-items: center; gap: 10px; }
+.analytics-date-filter, .analytics-room-filter { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid #e4e8ef; border-radius: 8px; color: #687482; background: #fff; font-size: 12px; }
+.analytics-date-filter input { width: 176px; padding: 0; border: 0; outline: 0; color: #394452; background: transparent; font: inherit; }
+.analytics-room-filter select { max-width: 165px; border: 0; outline: 0; color: #394452; background: transparent; font: inherit; }
+.analytics-toolbar-actions { display: flex; gap: 8px; margin-left: auto; }
+.analytics-toolbar-actions button { min-height: 38px; display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid #e1e6ed; border-radius: 8px; color: #394452; background: #fff; font-size: 11px; font-weight: 700; }
+.analytics-toolbar-actions button span { font-size: 15px; }
+.analytics-toolbar-actions button.analytics-refresh-button { border-color: #3214d5; color: #fff; background: #3214d5; }
+.analytics-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.analytics-kpi-card { min-width: 0; min-height: 96px; display: flex; align-items: center; gap: 13px; padding: 15px 18px; border: 1px solid #e3e8ef; border-radius: 10px; background: #fff; }
+.analytics-kpi-icon { width: 42px; height: 42px; display: grid; place-items: center; flex: none; border-radius: 10px; font-size: 17px; }
+.analytics-kpi-icon.blue { color: #3169e9; background: #edf3ff; }
+.analytics-kpi-icon.green { color: #168d4a; background: #eaf9ef; }
+.analytics-kpi-icon.purple { color: #862bc4; background: #f5eaff; }
+.analytics-kpi-card > div { min-width: 0; display: grid; gap: 4px; }
+.analytics-kpi-card small { color: #7b8693; font-size: 11px; }
+.analytics-kpi-card strong { color: #202733; font-size: 24px; line-height: 1.1; }
+.analytics-kpi-card > div > span { color: #22974b; font-size: 10px; }
+.analytics-kpi-card > div > span.negative { color: #d04450; }
+.analytics-panel { min-width: 0; padding: 18px 20px; border: 1px solid #e4e8ef; border-radius: 11px; background: #fff; }
+.analytics-panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.analytics-panel-heading h2 { margin: 0; color: #27313d; font-size: 17px; }
+.analytics-panel-heading p { margin: 5px 0 0; color: #8b95a1; font-size: 11px; }
+.analytics-panel-heading > button { padding: 2px 5px; border: 0; color: #818b98; background: transparent; font-size: 18px; }
+.analytics-chart-legend { display: flex; gap: 10px; }
+.analytics-chart-legend span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 12px; color: #62707d; background: #f7f9fb; font-size: 10px; }
+.analytics-chart-legend i { width: 7px; height: 7px; border-radius: 50%; }
+.analytics-chart-legend i.last-month { background: #91a1c7; }
+.analytics-chart-legend i.current-month { background: #3214d5; }
+.revenue-time-chart { width: 100%; height: 250px; display: block; margin-top: 8px; overflow: visible; }
+.analytics-grid-lines path { fill: none; stroke: #edf0f4; stroke-width: 1; }
+.analytics-grid-lines text, .analytics-day-labels text { fill: #87919e; font-family: inherit; font-size: 10px; }
+.analytics-day-labels text { text-anchor: middle; }
+.revenue-last-month { fill: none; stroke: #96a1bb; stroke-dasharray: 3 4; stroke-width: 1.5; }
+.revenue-current-fill { fill: #4d39d9; opacity: .06; }
+.revenue-current-month { fill: none; stroke: #3214d5; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+.revenue-current-points circle { fill: #3214d5; stroke: #fff; stroke-width: 1.5; }
+.revenue-current-fill { transform-origin: center bottom; animation: analytics-area-in 900ms ease-out both; }
+.revenue-current-month { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: analytics-chart-draw 1.5s ease-out forwards; }
+.revenue-current-points circle { opacity: 0; animation: analytics-point-in .35s ease-out forwards; }
+@keyframes analytics-chart-draw { to { stroke-dashoffset: 0; } }
+@keyframes analytics-area-in { from { opacity: 0; transform: scaleY(0); } to { opacity: .06; transform: scaleY(1); } }
+@keyframes analytics-point-in { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+.analytics-lower-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 14px; }
+.analytics-lower-grid .analytics-panel { min-height: 220px; }
+.top-services-label { padding: 5px 8px; border-radius: 12px; color: #778392; background: #f2f5f8; font-size: 9px; white-space: nowrap; }
+.room-revenue-chart { height: 165px; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; margin-top: 13px; }
+.room-chart-y-axis { display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 22px; color: #929ca8; font-size: 9px; text-align: right; }
+.room-chart-bars { min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 13px; padding: 0 6px 0; border-bottom: 1px solid #e9edf2; background: repeating-linear-gradient(to bottom, #eef1f5 0, #eef1f5 1px, transparent 1px, transparent 41px); }
+.room-chart-column { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; }
+.room-chart-bar { width: min(100%, 44px); min-height: 8px; border-radius: 2px 2px 0 0; }
+.room-chart-bar.indigo { background: #3515d7; }
+.room-chart-bar.blue { background: #3470e8; }
+.room-chart-bar.sky { background: #397fed; }
+.room-chart-bar.light-blue { background: #5897ee; }
+.room-chart-bar.pale-blue { background: #9ec6f5; }
+.room-chart-column span { min-height: 20px; color: #606b78; font-size: 9px; text-align: center; }
+.revenue-stream-list { display: grid; gap: 15px; margin-top: 20px; }
+.revenue-stream > div:first-child { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; color: #697481; font-size: 11px; }
+.revenue-stream strong { color: #394452; font-weight: 600; }
+.revenue-stream-track { height: 6px; overflow: hidden; border-radius: 12px; background: #edf1f5; }
+.revenue-stream-track i { height: 100%; display: block; border-radius: inherit; background: #3214d5; }
+.revenue-stream-track i.green { background: #25ae65; }
+.revenue-stream-track i.blue { background: #4383ed; }
+.revenue-stream-track i.pale-blue { background: #8ebaf0; }
+.view-breakdown-button { width: 100%; margin-top: 14px; padding: 8px; border: 0; color: #394452; background: transparent; font-size: 11px; font-weight: 700; }
+.revenue-breakdown-note { margin: 0; padding: 9px 10px; border-radius: 7px; color: #5c6875; background: #f5f7fa; font-size: 10px; }
+.high-value-bookings-panel { padding-bottom: 8px; }
+.high-value-bookings-panel .analytics-panel-heading { align-items: center; margin-bottom: 13px; }
+.high-value-bookings-panel .analytics-panel-heading > button { color: #3214d5; font-size: 10px; font-weight: 700; }
+.analytics-bookings-table-wrap { overflow-x: auto; }
+.analytics-bookings-table { width: 100%; min-width: 660px; border-collapse: collapse; }
+.analytics-bookings-table th { padding: 10px 11px; border-top: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4; color: #8b95a1; background: #fbfcfd; font-size: 9px; letter-spacing: .04em; text-align: left; text-transform: uppercase; }
+.analytics-bookings-table td { height: 48px; padding: 8px 11px; border-bottom: 1px solid #f0f2f5; color: #596472; font-size: 11px; }
+.analytics-bookings-table tbody tr:last-child td { border-bottom: 0; }
+.analytics-bookings-table td strong { color: #303a46; font-size: 11px; }
+.booking-status { padding: 5px 8px; border-radius: 12px; font-size: 9px; }
+.booking-status.completed { color: #218c48; background: #eaf8ee; }
+.booking-status.active { color: #476ad1; background: #eef2ff; }
+
+/* Analytics: restrained hotel palette and data-first motion */
+.analytics-page { background: #f4f6f8; }
+.analytics-toolbar-actions button.analytics-refresh-button { border-color: #1f3a56; background: #1f3a56; }
+.analytics-toolbar-actions button.analytics-refresh-button:hover { background: #152b41; }
+.analytics-kpi-card, .analytics-panel { border-color: #dfe5ea; box-shadow: 0 7px 20px rgba(31, 58, 86, .05); }
+.analytics-kpi-icon.blue, .analytics-kpi-icon.purple { color: #1f3a56; background: #eaf0f5; }
+.analytics-kpi-icon.green { color: #8b6a42; background: #f5eee5; }
+.analytics-chart-legend i.current-month { background: #b38b59; }
+.revenue-current-fill { fill: #b38b59; opacity: .09; }
+.revenue-current-month { stroke: #1f3a56; }
+.revenue-current-points circle { fill: #b38b59; }
+.room-chart-bar.indigo { background: #1f3a56; }
+.room-chart-bar.blue, .room-chart-bar.sky { background: #5d7891; }
+.room-chart-bar.light-blue, .room-chart-bar.pale-blue { background: #b38b59; }
+.revenue-stream-track i { background: #1f3a56; }
+.revenue-stream-track i.green { background: #b38b59; }
+.revenue-stream-track i.blue, .revenue-stream-track i.pale-blue { background: #7892a8; }
+.high-value-bookings-panel .analytics-panel-heading > button { color: #1f3a56; }
+.booking-status.active { color: #1f3a56; background: #eaf0f5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .revenue-current-fill, .revenue-current-month, .revenue-current-points circle { animation: none; }
+}
+
+@media (max-width: 1000px) {
+  .analytics-toolbar { flex-wrap: wrap; }
+  .analytics-lower-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+  .analytics-page { min-height: 0; padding: 18px; }
+  .analytics-toolbar { align-items: stretch; }
+  .analytics-date-filter, .analytics-room-filter { flex: 1; }
+  .analytics-date-filter input { width: 100%; }
+  .analytics-toolbar-actions { width: 100%; margin-left: 0; }
+  .analytics-toolbar-actions button { flex: 1; justify-content: center; padding: 0 8px; }
+  .analytics-kpi-grid { grid-template-columns: 1fr; gap: 10px; }
+  .analytics-kpi-card { min-height: 82px; }
+  .analytics-panel { padding: 15px; }
+  .revenue-time-chart { height: 210px; }
+  .analytics-lower-grid { gap: 10px; }
+  .analytics-panel-heading h2 { font-size: 15px; }
+}
+

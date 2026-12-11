@@ -1,0 +1,116 @@
+.housekeeping-shell { 
+    min-height: 100vh; 
+    display: grid; 
+    grid-template-columns: 260px minmax(0, 1fr); 
+    background: #171b22; }
+
+.housekeeping-content { min-height: calc(100vh - 82px); padding: 18px 20px 28px; color: #252d39; background: #f8fafc; }
+.housekeeping-content-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; color: #aab3bf; }
+.housekeeping-content-heading p { margin: 0; font-size: 12px; }
+.housekeeping-content-heading button { min-height: 34px; padding: 0 13px; border: 0; border-radius: 7px; color: #fff; background: #3214d5; font-size: 10px; font-weight: 700; }
+.housekeeping-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 3px; border: 1px solid #2580e7; border-radius: 9px; }
+.housekeeping-metrics article { min-width: 0; min-height: 92px; display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 9px; background: #fff; }
+.housekeeping-metrics article > div { min-width: 0; display: grid; gap: 5px; }
+.housekeeping-metric-icon { width: 30px; height: 30px; display: grid; place-items: center; flex: none; border-radius: 9px; font-size: 14px; }
+.housekeeping-metric-icon.violet { color: #7d37d7; background: #f1e7ff; }
+.housekeeping-metric-icon.green { color: #179c52; background: #e8faef; }
+.housekeeping-metric-icon.lavender { color: #7549ca; background: #f0eaff; }
+.housekeeping-metric-icon.blue { color: #fff; background: #4e77ed; }
+.housekeeping-metrics small { color: #85909d; font-size: 8px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.housekeeping-metrics strong { color: #202733; font-size: 22px; line-height: 1; }
+.housekeeping-metrics article > div > span { font-size: 8px; font-weight: 700; }
+.housekeeping-metrics .attention { color: #d33caa; }
+.housekeeping-metrics .ready { color: #179a4a; }
+.housekeeping-metrics .occupied { color: #a34ed5; }
+.housekeeping-metrics .completed-metric { color: #fff; background: #3214d5; }
+.housekeeping-metrics .completed-metric small, .housekeeping-metrics .completed-metric strong, .housekeeping-metrics .completed-metric > div > span { color: #fff; }
+.housekeeping-room-panel { margin-top: 12px; padding: 14px; border-radius: 11px; background: #fff; }
+.housekeeping-room-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.housekeeping-room-heading > div { display: flex; align-items: center; gap: 9px; }
+.housekeeping-room-heading > div > span { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 6px; color: #b539d7; background: #f8e8ff; font-size: 10px; font-weight: 800; }
+.housekeeping-room-heading h2 { margin: 0; color: #3214d5; font-size: 13px; text-transform: uppercase; }
+.housekeeping-room-heading h2 b { color: #878f9b; }
+.housekeeping-room-heading h2 em { color: #59636f; font-style: normal; text-decoration: underline; text-underline-offset: 3px; }
+.housekeeping-room-heading > small { padding: 5px 8px; border: 1px solid #edf0f4; border-radius: 12px; color: #8993a0; font-size: 8px; text-transform: uppercase; }
+.housekeeping-room-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.housekeeping-room-card { min-width: 0; padding: 10px; border: 1px solid #e8ebf0; border-radius: 9px; background: #fff; }
+.housekeeping-room-meta { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.housekeeping-room-meta small { color: #8993a0; font-size: 7px; text-transform: uppercase; }
+.housekeeping-room-meta span { padding: 3px 6px; border-radius: 4px; color: #c53cd0; background: #fae9ff; font-size: 7px; font-weight: 800; text-transform: uppercase; }
+.housekeeping-room-meta span.ready { color: #168c45; background: #e8faed; }
+.housekeeping-room-meta span.cleaning { color: #5144ce; background: #eeeaff; }
+.housekeeping-room-meta span.pending, .housekeeping-room-meta span.maintenance { color: #bd6716; background: #fff0df; }
+.housekeeping-room-card > strong { display: block; margin-top: 7px; color: #222b36; font-size: 16px; }
+.housekeeping-room-card p { margin: 5px 0; color: #8993a0; font-size: 9px; }
+.housekeeping-room-card > small { display: block; color: #98a1ad; font-size: 8px; }
+.housekeeping-room-card > button { width: 100%; min-height: 31px; margin-top: 9px; border: 0; border-radius: 6px; color: #fff; background: #3214d5; font-size: 9px; font-weight: 700; }
+.housekeeping-room-card > button:disabled { color: #188843; background: #e9faef; cursor: default; }
+.housekeeping-lower-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; margin: 14px 6px 0; }
+.housekeeping-log-panel, .housekeeping-activity-panel { min-width: 0; padding: 16px; border-radius: 10px; background: #fff; }
+.housekeeping-panel-title { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+.housekeeping-panel-title > span { width: 27px; height: 27px; display: grid; place-items: center; flex: none; border-radius: 7px; font-size: 13px; }
+.housekeeping-panel-title .log-icon { color: #139648; background: #e9f9ef; }
+.housekeeping-panel-title .activity-icon { color: #7040ce; background: #f1eaff; }
+.housekeeping-panel-title > div { min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.housekeeping-panel-title h2 { margin: 0; color: #252e39; font-size: 12px; text-transform: uppercase; }
+.housekeeping-panel-title p { margin: 0; color: #9aa3ae; font-size: 8px; font-style: italic; }
+.housekeeping-log-panel form { display: grid; gap: 12px; padding: 12px; border: 1px solid #e8ebf0; border-radius: 9px; }
+.housekeeping-log-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.housekeeping-log-panel label { min-width: 0; display: grid; gap: 6px; color: #76818e; font-size: 8px; font-weight: 800; text-transform: uppercase; }
+.housekeeping-log-panel input, .housekeeping-log-panel select, .housekeeping-log-panel textarea { width: 100%; min-width: 0; min-height: 34px; padding: 8px; border: 1px solid #e4e8ee; border-radius: 6px; outline: none; color: #505c6a; background: #fff; font: inherit; font-size: 9px; font-weight: 400; text-transform: none; }
+.housekeeping-log-panel textarea { min-height: 66px; resize: vertical; }
+.housekeeping-log-panel input:focus, .housekeeping-log-panel select:focus, .housekeeping-log-panel textarea:focus { border-color: #4a35df; box-shadow: 0 0 0 3px rgba(74, 53, 223, .09); }
+.housekeeping-log-submit-row { display: flex; align-items: center; justify-content: flex-end; gap: 9px; }
+.housekeeping-log-submit-row > span { margin-right: auto; color: #178944; font-size: 8px; }
+.housekeeping-log-submit-row button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 6px; color: #fff; background: #3214d5; font-size: 9px; font-weight: 700; }
+.housekeeping-activity-list { display: grid; gap: 8px; }
+.housekeeping-activity-item { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; border: 1px solid #e9edf2; border-radius: 8px; }
+.housekeeping-activity-item > div { min-width: 0; display: grid; gap: 4px; }
+.housekeeping-activity-item > div:last-child { justify-items: end; flex: none; }
+.housekeeping-activity-item small { color: #909aa6; font-size: 7px; text-transform: uppercase; }
+.housekeeping-activity-item strong { overflow: hidden; color: #3a4551; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.housekeeping-activity-item span { color: #9aa3ae; font-size: 8px; }
+.housekeeping-activity-item b { padding: 3px 6px; border-radius: 5px; color: #168f43; background: #e8faed; font-size: 7px; text-transform: uppercase; }
+
+/* Professional hotel operations palette */
+.housekeeping-content { color: #26384a; background: #f4f6f8; }
+.housekeeping-content-heading button,
+.housekeeping-room-card > button,
+.housekeeping-log-submit-row button { background: #1f3a56; }
+.housekeeping-content-heading button:hover,
+.housekeeping-room-card > button:hover,
+.housekeeping-log-submit-row button:hover { background: #152b41; }
+.housekeeping-metrics { border-color: #d8c7b2; background: #fbfaf7; }
+.housekeeping-metric-icon.violet,
+.housekeeping-metric-icon.lavender { color: #1f3a56; background: #eaf0f5; }
+.housekeeping-metric-icon.green { color: #8b6a42; background: #f5eee5; }
+.housekeeping-metric-icon.blue { background: #b38b59; }
+.housekeeping-room-heading h2 { color: #1f3a56; }
+.housekeeping-room-heading > div > span { color: #b38b59; background: #f5eee5; }
+.housekeeping-room-meta span.ready { color: #2f765d; background: #edf6f1; }
+.housekeeping-room-meta span.cleaning { color: #1f3a56; background: #eaf0f5; }
+.housekeeping-log-panel input:focus, .housekeeping-log-panel select:focus, .housekeeping-log-panel textarea:focus { border-color: #b38b59; box-shadow: 0 0 0 3px rgba(179, 139, 89, .14); }
+
+@media (max-width: 1000px) {
+  .housekeeping-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .housekeeping-lower-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+  .housekeeping-shell { display: block; }
+  .housekeeping-content { min-height: 0; padding: 14px; }
+  .housekeeping-content-heading { align-items: flex-start; }
+  .housekeeping-content-heading p { font-size: 10px; }
+  .housekeeping-room-heading { align-items: flex-start; flex-direction: column; }
+  .housekeeping-room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .housekeeping-lower-grid { margin-right: 0; margin-left: 0; }
+}
+
+@media (max-width: 420px) {
+  .housekeeping-metrics { gap: 6px; }
+  .housekeeping-metrics article { min-height: 80px; gap: 7px; padding: 8px; }
+  .housekeeping-metrics strong { font-size: 18px; }
+  .housekeeping-metrics small, .housekeeping-metrics article > div > span { font-size: 7px; }
+  .housekeeping-log-fields { grid-template-columns: 1fr; }
+}
+

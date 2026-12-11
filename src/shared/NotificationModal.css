@@ -1,0 +1,13 @@
+.notification-modal-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(19, 25, 32, .58); backdrop-filter: blur(6px); animation: notification-backdrop-in .18s ease-out both; }
+.notification-modal { position: relative; width: min(100%, 435px); padding: 82px 34px 30px; border-radius: 9px; background: #fff; box-shadow: 0 22px 70px rgba(0, 0, 0, .24); text-align: center; animation: notification-modal-in .22s ease-out both; }
+.notification-modal-icon { position: absolute; top: -67px; left: 50%; width: 135px; height: 135px; display: grid; place-items: center; transform: translateX(-50%); border: 0; border-radius: 50%; color: #fff; background: #72c63d; box-shadow: 0 5px 18px rgba(74, 154, 38, .2); font-size: 84px; font-weight: 400; line-height: 1; }
+.notification-modal.error .notification-modal-icon { background: #cf5b55; box-shadow: 0 5px 18px rgba(161, 53, 47, .2); }
+.notification-modal h2 { margin: 17px 0 12px; color: #3c3c3c; font-size: 40px; font-weight: 300; letter-spacing: -.03em; }
+.notification-modal p { min-height: 48px; margin: 0 auto 26px; color: #565656; font-size: 18px; line-height: 1.35; }
+.notification-modal button { width: 100%; min-height: 60px; border: 0; border-radius: 3px; color: #fff; background: #72c63d; cursor: pointer; font-size: 19px; font-weight: 500; transition: filter .2s, transform .2s; }
+.notification-modal.error button { background: #cf5b55; }
+.notification-modal button:hover { filter: brightness(.94); transform: translateY(-1px); }
+@keyframes notification-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes notification-modal-in { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .notification-modal-backdrop, .notification-modal { animation: none; } }
+@media (max-width: 520px) { .notification-modal-backdrop { padding: 18px; } .notification-modal { padding: 72px 22px 22px; } .notification-modal-icon { width: 112px; height: 112px; top: -56px; font-size: 68px; } .notification-modal h2 { font-size: 34px; } .notification-modal p { font-size: 16px; } }

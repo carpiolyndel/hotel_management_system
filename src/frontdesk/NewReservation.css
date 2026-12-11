@@ -1,0 +1,370 @@
+.frontdesk-new-reservation {
+  display: grid;
+  gap: 14px;
+}
+
+.frontdesk-new-reservation > .frontdesk-page-heading {
+  margin: 0;
+}
+
+.frontdesk-new-reservation > .frontdesk-page-heading h2 {
+  margin: 0 0 4px;
+  color: #252d36;
+  font-size: 24px;
+}
+
+.frontdesk-new-reservation > .frontdesk-page-heading .frontdesk-subtitle {
+  color: #87909c;
+  font-size: 14px;
+}
+
+.frontdesk-new-reservation-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #e5e8eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(29, 42, 34, .04);
+}
+
+.frontdesk-form-section {
+  min-width: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid #e5e9e6;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.frontdesk-form-section h3 {
+  margin: 0 0 16px;
+  padding-left: 11px;
+  border-left: 3px solid var(--fd-accent);
+  color: #27312b;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.frontdesk-payment-details .frontdesk-form-fields {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: start;
+}
+
+.frontdesk-reservation-payment-summary {
+  display: grid;
+  gap: 5px;
+  min-height: 72px;
+  padding: 13px 15px;
+  border: 1px solid #dfe9e1;
+  border-radius: 8px;
+  color: #617067;
+  background: #f7fbf7;
+  font-size: 13px;
+}
+
+.frontdesk-reservation-payment-summary strong {
+  color: var(--fd-accent);
+  font-size: 22px;
+}
+
+.frontdesk-reservation-payment-summary small,
+.frontdesk-payment-method-preview small {
+  color: #7b8980;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.frontdesk-payment-method-preview {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #dfe5e1;
+  border-radius: 9px;
+  background: #fbfdfb;
+}
+
+.frontdesk-payment-method-preview > div:not(.frontdesk-nfc-icon) {
+  display: grid;
+  gap: 5px;
+}
+
+.frontdesk-payment-method-preview strong {
+  color: #2c3930;
+  font-size: 14px;
+}
+
+.frontdesk-qrph-preview {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.frontdesk-qrph-preview img {
+  width: 132px;
+  height: 132px;
+  padding: 6px;
+  border: 1px solid #dfe5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.frontdesk-qrph-preview > span {
+  color: var(--fd-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.frontdesk-nfc-preview {
+  color: #3d6b51;
+  background: #f4fbf5;
+}
+
+.frontdesk-nfc-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #b7dbc0;
+  border-radius: 50%;
+  color: var(--fd-accent);
+  background: #e4f5e7;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -7px;
+  text-indent: -5px;
+}
+
+.frontdesk-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.frontdesk-form-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  color: #68736c;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.frontdesk-form-field input,
+.frontdesk-form-field select,
+.frontdesk-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 1px solid #dfe5e1;
+  border-radius: 7px;
+  outline: none;
+  color: #303a33;
+  background: #f8faf8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.frontdesk-form-field input::placeholder,
+.frontdesk-form-field textarea::placeholder {
+  color: #9ba49e;
+}
+
+.frontdesk-form-field input:focus,
+.frontdesk-form-field select:focus,
+.frontdesk-form-field textarea:focus {
+  border-color: var(--fd-accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(var(--fd-accent-rgb), .12);
+}
+
+.frontdesk-form-field input[readonly] {
+  color: #354239;
+  background: #f1f6f1;
+  font-weight: 600;
+}
+
+.frontdesk-form-section:first-child .frontdesk-form-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.frontdesk-room-selection-fields .frontdesk-form-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+
+.frontdesk-room-selection-fields .frontdesk-availability-summary {
+  grid-column: 1 / -1;
+  margin: -4px 0 0;
+  color: #68736c;
+  font-size: 13px;
+}
+
+.frontdesk-room-selection-fields .frontdesk-check-availability {
+  min-height: 43px;
+  padding: 0 16px;
+  border: 1px solid var(--fd-accent);
+  border-radius: 7px;
+  color: var(--fd-accent);
+  background: var(--fd-accent-soft);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.frontdesk-room-selection-fields .frontdesk-check-availability:hover {
+  color: #fff;
+  background: var(--fd-accent);
+}
+
+.frontdesk-room-selection-fields .frontdesk-availability-message {
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: #fff7f5;
+}
+
+.frontdesk-room-selection-fields .frontdesk-availability-message.available {
+  background: #f0faf1;
+}
+
+.frontdesk-availability-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #a4473c;
+  font-size: 13px;
+}
+
+.frontdesk-availability-message.available {
+  color: var(--fd-accent);
+}
+
+.frontdesk-availability-message button {
+  margin: 6px 8px 0 0;
+  padding: 6px 10px;
+  border: 1px solid var(--fd-accent);
+  border-radius: 6px;
+  color: var(--fd-accent);
+  background: var(--fd-accent-soft);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.frontdesk-availability-message button:hover {
+  color: #fff;
+  background: var(--fd-accent);
+}
+
+.frontdesk-extra-info .frontdesk-form-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.frontdesk-form-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.frontdesk-new-reservation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 2px;
+}
+
+.frontdesk-new-reservation-actions button {
+  min-height: 43px;
+  padding: 0 18px;
+  border: 1px solid #dfe5e1;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.frontdesk-cancel-reservation {
+  color: #4d5851;
+  background: #fff;
+}
+
+.frontdesk-cancel-reservation:hover {
+  background: #f5f7f5;
+}
+
+.frontdesk-save-reservation {
+  border-color: var(--fd-accent) !important;
+  color: #fff;
+  background: var(--fd-accent);
+}
+
+.frontdesk-save-reservation:hover:not(:disabled) {
+  background: var(--fd-accent-hover);
+}
+
+.frontdesk-save-reservation:disabled {
+  border-color: #cbd4e5 !important;
+  color: #fff;
+  background: #aebdde;
+  cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+  .frontdesk-form-section:first-child .frontdesk-form-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .frontdesk-new-reservation-card {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .frontdesk-form-section {
+    padding: 12px;
+  }
+
+  .frontdesk-form-section:first-child .frontdesk-form-fields,
+  .frontdesk-form-fields,
+  .frontdesk-room-selection-fields .frontdesk-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .frontdesk-room-selection-fields .frontdesk-check-availability {
+    width: 100%;
+  }
+
+  .frontdesk-new-reservation-actions button {
+    flex: 1;
+  }
+}
+
+.frontdesk-new-reservation :is(p, label, input, select, textarea, button, small) {
+  font-size: max(14px, .9em) !important;
+}
+
+.frontdesk-new-reservation :is(input, select, textarea) {
+  font-size: 16px !important;
+}
+
+@media (max-width: 650px) {
+  .frontdesk-new-reservation-card { padding: 12px; }
+  .frontdesk-form-section { padding: 14px; }
+  .frontdesk-form-section:first-child .frontdesk-form-fields,
+  .frontdesk-form-fields,
+  .frontdesk-room-selection-fields .frontdesk-form-fields { grid-template-columns: minmax(0, 1fr); }
+  .frontdesk-room-selection-fields .frontdesk-check-availability { width: 100%; min-height: 46px; }
+  .frontdesk-new-reservation-actions { flex-direction: column-reverse; }
+  .frontdesk-new-reservation-actions button { width: 100%; min-height: 46px; }
+}

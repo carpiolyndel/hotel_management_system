@@ -1,0 +1,74 @@
+.room-status-page { min-height: calc(100vh - 82px); padding: 20px 24px 30px; background: #f8fafc; }
+.room-status-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+.room-status-toolbar > p { display: flex; align-items: center; gap: 8px; margin: 0; color: #778391; font-size: 12px; }
+.room-status-toolbar > p span { color: #42c46d; font-size: 11px; }
+.room-status-toolbar > div { display: flex; align-items: center; gap: 9px; }
+.room-floor-filter { height: 36px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid #e3e8ee; border-radius: 8px; color: #687482; background: #fff; font-size: 11px; }
+.room-floor-filter select { max-width: 100px; border: 0; outline: 0; color: #4b5663; background: transparent; font: inherit; }
+.room-status-toolbar button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; color: #fff; background: #3214d5; font-size: 10px; font-weight: 700; }
+.room-status-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.room-status-metrics article { min-width: 0; min-height: 74px; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 11px 14px; border: 1px solid #e5e9ef; border-radius: 9px; background: #fff; }
+.room-status-metrics article > span { color: #8b95a1; font-size: 9px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.room-status-metrics article strong { color: #202733; font-size: 22px; line-height: 1; }
+.room-status-metrics article strong small { margin-left: 5px; color: #8a94a0; font-size: 10px; font-weight: 500; }
+.room-status-metrics article.ready strong { color: #179347; }
+.room-status-metrics article.dirty strong { color: #d451c5; }
+.room-status-metrics article.occupied strong { color: #df651e; }
+.room-status-tabs { display: flex; align-items: center; gap: 22px; margin-top: 12px; border-bottom: 1px solid #e3e8ee; }
+.room-status-tabs button { min-height: 38px; padding: 0 8px; border: 0; border-bottom: 2px solid transparent; color: #8993a0; background: transparent; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.room-status-tabs button.active { border-bottom-color: #3214d5; color: #3214d5; font-weight: 800; }
+.room-status-results { min-height: 0; margin-top: 10px; }
+.room-status-notice { margin: 10px 0 0; color: #188a43; font-size: 11px; }
+.room-status-results-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 0; }
+.room-status-notice + .room-status-results-info { margin-top: 12px; }
+.room-status-results-info > span { color: #929ba7; font-size: 10px; }
+.room-status-results-info > div { display: flex; gap: 5px; }
+.room-status-results-info button { width: 30px; height: 29px; display: grid; place-items: center; padding: 0; border: 1px solid #e3e7ed; border-radius: 6px; color: #596472; background: #fff; font-size: 14px; }
+.room-status-results-info button:disabled { color: #b8c0c9; }
+.room-status-results-info button.current { border-color: #3214d5; color: #fff; background: #3214d5; }
+.room-status-results-info button { min-width: 30px; }
+.room-status-card-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.room-status-card { min-width: 0; min-height: 114px; display: flex; flex-direction: column; padding: 10px; border: 1px solid #e2e7ed; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(28, 37, 50, .035); }
+.room-status-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.room-status-card-heading > strong { color: #202733; font-size: 19px; }
+.room-status-pill { padding: 4px 7px; border-radius: 6px; color: #ce3cd0; background: #f9e6ff; font-size: 8px; font-weight: 800; text-transform: uppercase; white-space: nowrap; }
+.room-status-pill.clean { color: #148c43; background: #e7faed; }
+.room-status-pill.cleaning { color: #5445d3; background: #eeeaff; }
+.room-status-pill.pending, .room-status-pill.maintenance { color: #cb6a13; background: #fff0df; }
+.room-status-assigned { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 3px 6px; margin-top: 7px; }
+.room-status-assigned small { grid-column: 1 / -1; color: #909aa6; font-size: 7px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.room-assignee-avatar { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: #7f8996; background: #e3e7eb; font-size: 8px; font-weight: 700; }
+.room-status-assigned strong { overflow: hidden; color: #55616e; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.room-status-type { overflow: hidden; margin: 5px 0; color: #8993a0; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.room-status-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: auto; padding-top: 5px; }
+.room-status-card-footer > span { overflow: hidden; color: #a0a8b2; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.room-status-card-footer > button { width: 25px; height: 25px; display: grid; place-items: center; flex: none; padding: 0; border: 1px solid #e7ebef; border-radius: 6px; color: #27a356; background: #fff; font-size: 12px; }
+.room-status-empty { grid-column: 1 / -1; padding: 34px; color: #87919e; border: 1px dashed #dfe5ec; border-radius: 10px; background: #fff; font-size: 13px; text-align: center; }
+
+@media (max-width: 1100px) {
+  .room-status-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .room-status-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .room-status-results-info { margin-top: 24px; }
+}
+
+@media (max-width: 650px) {
+  .room-status-page { min-height: 0; padding: 14px; }
+  .room-status-toolbar { align-items: flex-start; flex-direction: column; }
+  .room-status-toolbar > div { width: 100%; justify-content: flex-end; }
+  .room-status-tabs { gap: 8px; overflow-x: auto; }
+  .room-status-tabs button { padding: 0 7px; font-size: 10px; }
+  .room-status-results-info { margin-top: 20px; }
+  .room-status-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .room-status-card { min-height: 132px; padding: 10px; }
+}
+
+@media (max-width: 380px) {
+  .room-status-metrics { gap: 7px; }
+  .room-status-metrics article { min-height: 67px; padding: 9px; }
+  .room-status-metrics article strong { font-size: 18px; }
+  .room-status-card-grid { grid-template-columns: 1fr; }
+}
+

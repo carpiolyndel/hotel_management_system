@@ -1,0 +1,83 @@
+.housekeeping-shell { font-family: 'Inter', sans-serif; }
+.housekeeping-shell .housekeeping-content-heading p,
+.housekeeping-shell .room-status-toolbar > p,
+.housekeeping-shell .task-log-toolbar p,
+.housekeeping-shell .export-log-toolbar p { font-size: 13px; }
+.housekeeping-shell .housekeeping-content-heading button,
+.housekeeping-shell .room-status-toolbar button,
+.housekeeping-shell .task-log-export,
+.housekeeping-shell .export-log-toolbar > button { font-size: 12px; }
+.housekeeping-shell .housekeeping-metrics small,
+.housekeeping-shell .housekeeping-metrics article > div > span,
+.housekeeping-shell .housekeeping-room-heading > small,
+.housekeeping-shell .housekeeping-room-meta small,
+.housekeeping-shell .housekeeping-room-meta span,
+.housekeeping-shell .housekeeping-room-card > small,
+.housekeeping-shell .housekeeping-panel-title p,
+.housekeeping-shell .housekeeping-log-panel label,
+.housekeeping-shell .housekeeping-log-submit-row > span,
+.housekeeping-shell .housekeeping-activity-item small,
+.housekeeping-shell .housekeeping-activity-item span { font-size: 10px; }
+.housekeeping-shell .housekeeping-metrics strong { font-size: 24px; }
+.housekeeping-shell .housekeeping-room-heading h2,
+.housekeeping-shell .housekeeping-panel-title h2 { font-size: 15px; }
+.housekeeping-shell .housekeeping-room-card > strong { font-size: 18px; }
+.housekeeping-shell .housekeeping-room-card p { font-size: 11px; }
+.housekeeping-shell .housekeeping-room-card > button,
+.housekeeping-shell .housekeeping-log-submit-row button { font-size: 11px; }
+.housekeeping-shell .room-floor-filter { font-size: 12px; }
+.housekeeping-shell .room-status-toolbar > p span { font-size: 13px; }
+.housekeeping-shell .room-status-metrics article > span { font-size: 11px; }
+.housekeeping-shell .room-status-metrics article strong { font-size: 24px; }
+.housekeeping-shell .room-status-metrics article strong small { font-size: 12px; }
+.housekeeping-shell .room-status-tabs button { font-size: 13px; }
+.housekeeping-shell .room-status-results-info > span { font-size: 12px; }
+.housekeeping-shell .room-status-card-heading > strong { font-size: 20px; }
+.housekeeping-shell .room-status-pill { font-size: 10px; }
+.housekeeping-shell .room-status-assigned small { font-size: 9px; }
+.housekeeping-shell .room-assignee-avatar { font-size: 10px; }
+.housekeeping-shell .room-status-assigned strong,
+.housekeeping-shell .room-status-type,
+.housekeeping-shell .room-status-card-footer > span { font-size: 11px; }
+.housekeeping-shell .room-status-card-footer > button { font-size: 14px; }
+.housekeeping-shell .task-log-filter,
+.housekeeping-shell .task-log-export,
+.housekeeping-shell .task-log-tabs button { font-size: 12px; }
+.housekeeping-shell .task-log-table th { font-size: 10px; }
+.housekeeping-shell .task-log-table td,
+.housekeeping-shell .task-log-table td > strong,
+.housekeeping-shell .task-assignee strong { font-size: 12px; }
+.housekeeping-shell .task-room-number { font-size: 15px !important; }
+.housekeeping-shell .task-assignee > span { font-size: 10px; }
+.housekeeping-shell .task-status { font-size: 10px; }
+.housekeeping-shell .task-timeline { font-size: 11px; }
+.housekeeping-shell .task-timeline small { font-size: 10px; }
+.housekeeping-shell .task-log-pagination > span { font-size: 11px; }
+.housekeeping-shell .task-log-pagination button { font-size: 12px; }
+.housekeeping-shell .export-panel-heading h2,
+.housekeeping-shell .export-aside-heading h2 { font-size: 17px; }
+.housekeeping-shell .export-panel-heading p,
+.housekeeping-shell .export-fieldset legend,
+.housekeeping-shell .export-date-grid label,
+.housekeeping-shell .export-format-options label,
+.housekeeping-shell .export-log-notice,
+.housekeeping-shell .export-download-button { font-size: 12px; }
+.housekeeping-shell .export-date-grid input { font-size: 12px; }
+.housekeeping-shell .export-type-option strong { font-size: 12px; }
+.housekeeping-shell .export-type-option small { font-size: 10px; }
+.housekeeping-shell .export-activity-list small,
+.housekeeping-shell .export-activity-list span { font-size: 9px; }
+.housekeeping-shell .export-activity-list strong { font-size: 11px; }
+.housekeeping-shell .export-activity-list b { font-size: 9px; }
+.housekeeping-shell .export-ready-panel p { font-size: 11px; }
+.housekeeping-shell .export-ready-panel strong { font-size: 10px; }
+
+@media (max-width: 650px) {
+  .housekeeping-shell .housekeeping-metrics strong { font-size: 21px; }
+  .housekeeping-shell .room-status-card-grid { gap: 9px; }
+  .housekeeping-shell .task-log-table th { font-size: 9px; }
+  .housekeeping-shell .task-log-table td,
+  .housekeeping-shell .task-log-table td > strong { font-size: 11px; }
+  .housekeeping-shell .export-config-panel { padding: 15px; }
+}
+
