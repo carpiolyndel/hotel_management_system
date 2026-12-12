@@ -1,4 +1,5 @@
 import React from 'react';
+import ProfileIcon from '../shared/ProfileIcon';
 
 const navGroups = [
   {
@@ -61,7 +62,7 @@ function FrontdeskSidebar({ activeNav, onNavChange, onLogout, profile }) {
       </nav>
       <div className="frontdesk-profile">
         <div className="frontdesk-profile-card">
-          <span className="frontdesk-avatar">{profile.initials}</span>
+          <span className="frontdesk-avatar"><ProfileIcon /></span>
           <span><strong>{profile.name}</strong><small>{profile.email}</small></span>
         </div>
         <button type="button" className="frontdesk-logout" onClick={onLogout}>

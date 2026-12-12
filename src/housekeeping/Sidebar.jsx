@@ -1,5 +1,6 @@
 import React from 'react';
 import './Sidebar.css';
+import ProfileIcon from '../shared/ProfileIcon';
 
 const navGroups = [
 	{
@@ -39,7 +40,7 @@ function HousekeepingSidebar({ activeNav, onNavChange, onLogout, profile }) {
 					{navGroups.map((group) => <div className="housekeeping-nav-group" key={group.title}><p>{group.title}</p>{group.items.map((item) => <button className={activeNav === item.label ? 'active' : ''} type="button" key={item.label} onClick={() => onNavChange(item.label)} aria-current={activeNav === item.label ? 'page' : undefined}><SidebarIcon name={item.icon}/><span>{item.label}</span></button>)}</div>)}
 				</nav>
 			</div>
-			<div className="housekeeping-sidebar-footer"><div className="housekeeping-profile"><span>{profile.initials}</span><div><strong>{profile.name}</strong><small>{profile.email}</small></div></div><button type="button" className="housekeeping-signout" onClick={onLogout}><span aria-hidden="true">⇥</span>Sign Out</button></div>
+			<div className="housekeeping-sidebar-footer"><div className="housekeeping-profile"><span><ProfileIcon /></span><div><strong>{profile.name}</strong><small>{profile.email}</small></div></div><button type="button" className="housekeeping-signout" onClick={onLogout}><span aria-hidden="true">⇥</span>Sign Out</button></div>
 		</aside>
 	);
 }

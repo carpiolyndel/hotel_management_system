@@ -6,6 +6,7 @@ import ExportLog from './ExportLog';
 import CleaningTask from './CleaningTask';
 import EfficiencyReports from './EfficiencyReports';
 import AccountSettings from '../AccountSettings';
+import ProfileIcon from '../shared/ProfileIcon';
 import { readUserProfile } from '../userProfile';
 import {
   defaultHotelReservations,
@@ -179,7 +180,7 @@ function HousekeepingDashboard({ onLogout }) {
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
             </label>
-          )}<button className="icon-button" type="button" aria-label="Notifications">◌<span /></button><button className="top-avatar" type="button" onClick={() => setIsAccountSettingsOpen(true)} aria-label="Open account settings" aria-haspopup="dialog" aria-expanded={isAccountSettingsOpen}>{profile.initials}</button></div>
+          )}<button className="icon-button" type="button" aria-label="Notifications">◌<span /></button><button className="top-avatar" type="button" onClick={() => setIsAccountSettingsOpen(true)} aria-label="Open account settings" aria-haspopup="dialog" aria-expanded={isAccountSettingsOpen}><ProfileIcon /></button></div>
         </header>
 
         {activeNav === 'Clean Room' && selectedRoom ? <CleaningTask room={selectedRoom} onCancel={() => setActiveNav(cleaningOrigin)} onSave={saveCleaningTask} /> : activeNav === 'Room Status' ? <RoomStatus rooms={rooms} searchQuery={searchQuery} onCleanRoom={(roomNumber) => openCleaningTask(roomNumber, 'Room Status')} /> : activeNav === 'Tasks Log' ? <TaskLog tasks={tasks} rooms={rooms} searchQuery={searchQuery} onUpdateTask={updateTask} onExportLog={() => setActiveNav('Export Log')} /> : activeNav === 'Export Log' ? <ExportLog rooms={rooms} tasks={tasks} onBack={() => setActiveNav('Tasks Log')} /> : activeNav === 'Efficiency Reports' ? <EfficiencyReports tasks={tasks} /> : activeNav === 'Reports' ? <PeriodicReports role="Housekeeping" rooms={rooms} reservations={reservations} housekeepingTasks={tasks} /> : <main className="dashboard-content housekeeping-content">

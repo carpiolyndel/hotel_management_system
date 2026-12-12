@@ -3,6 +3,7 @@ let saved = {};
 let revision = 0;
 let timer;
 let pending = false;
+let pendingPromise = null;
 let problem = '';
 const listeners = new Set();
 const notify = () => listeners.forEach(listener => listener());
@@ -26,16 +27,21 @@ export async function loadHotelData() {
 }
 export async function flushHotelData() {
   clearTimeout(timer); timer = undefined;
-  if (pending || problem) return;
+  if (pendingPromise) { await pendingPromise; return; }
+  if (problem) { notify(); return; }
   const changes = Object.fromEntries(Object.entries(cache).filter(([key, value]) => saved[key] !== value));
   if (!Object.keys(changes).length) { notify(); return; }
   pending = true; notify();
-  try {
-    const result = await api('/api/data', { method: 'PATCH', body: JSON.stringify({ revision, data: Object.fromEntries(Object.entries(changes).map(([key, value]) => [key, JSON.parse(value)])) }) });
-    revision = result.revision;
-    for (const [key, value] of Object.entries(changes)) { const sanitized = JSON.stringify(result.data[key]); saved[key] = sanitized; if (cache[key] === value) cache[key] = sanitized; }
-  } catch (error) { problem = `Changes were not saved: ${error.message} Reload to restore database records.`; }
-  finally { pending = false; notify(); }
+  pendingPromise = (async () => {
+    try {
+      const result = await api('/api/data', { method: 'PATCH', body: JSON.stringify({ revision, data: Object.fromEntries(Object.entries(changes).map(([key, value]) => [key, JSON.parse(value)])) }) });
+      revision = result.revision;
+      for (const [key, value] of Object.entries(changes)) { const sanitized = JSON.stringify(result.data[key]); saved[key] = sanitized; if (cache[key] === value) cache[key] = sanitized; }
+    } catch (error) { problem = `Changes were not saved: ${error.message} Reload to restore database records.`; }
+    finally { pending = false; notify(); }
+  })();
+  await pendingPromise;
+  pendingPromise = null;
   if (!problem && Object.keys(cache).some(key => cache[key] !== saved[key])) await flushHotelData();
 }
 export const hotelStorage = {

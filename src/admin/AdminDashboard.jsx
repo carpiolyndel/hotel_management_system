@@ -24,6 +24,7 @@ import {
 import './AdminDashboard.css';
 import '../role-ui.css';
 import NotificationModal from '../shared/NotificationModal';
+import ProfileIcon from '../shared/ProfileIcon';
 
 const navSections = [
   {
@@ -311,7 +312,7 @@ function AdminDashboard({ onLogout }) {
               <input type="search" placeholder="Search data..." aria-label="Search dashboard data" />
             </label>
             <button className="icon-button" type="button" aria-label="Notifications">◌<span /></button>
-            <button type="button" className="top-avatar" onClick={() => setIsAccountSettingsOpen(true)} aria-label="Open account settings" aria-haspopup="dialog" aria-expanded={isAccountSettingsOpen}>{profile.initials}</button>
+            <button type="button" className="top-avatar" onClick={() => setIsAccountSettingsOpen(true)} aria-label="Open account settings" aria-haspopup="dialog" aria-expanded={isAccountSettingsOpen}><ProfileIcon /></button>
           </div>
         </header>
 

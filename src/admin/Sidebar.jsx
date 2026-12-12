@@ -1,5 +1,6 @@
 import React from 'react';
 import './Sidebar.css';
+import ProfileIcon from '../shared/ProfileIcon';
 
 const navGroups = [
   {
@@ -75,7 +76,7 @@ function Sidebar({ activeNav, onNavChange, onLogout, profile }) {
 
       <div className="sidebar-footer">
         <div className="user-profile-card">
-          <div className="avatar-circle">{profile.initials}</div>
+          <div className="avatar-circle"><ProfileIcon /></div>
           <div className="user-info">
             <p className="user-name">{profile.name}</p>
             <span className="user-email">{profile.email}</span>

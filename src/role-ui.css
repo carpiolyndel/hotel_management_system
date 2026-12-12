@@ -9,6 +9,144 @@
   background: #f4f6f8;
 }
 
+/* Professional shared dashboard theme */
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.btn-icon, .frontdesk-nav-icon, .housekeeping-nav-icon) {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: #e8f0f5 !important;
+  stroke: currentColor;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.top-avatar, .frontdesk-top-avatar, .avatar-circle, .frontdesk-avatar, .housekeeping-profile > span) {
+  display: grid;
+  place-items: center;
+  color: #fff !important;
+  background: #b3833e !important;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.top-avatar, .frontdesk-top-avatar, .avatar-circle, .frontdesk-avatar, .housekeeping-profile > span) svg {
+  width: 19px;
+  height: 19px;
+  color: currentColor;
+  stroke: currentColor;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.nav-btn.active .btn-icon, .housekeeping-nav-group > button.active .housekeeping-nav-icon, .frontdesk-navigation button.active .frontdesk-nav-icon) {
+  color: #fff !important;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.icon-button, .frontdesk-search-box > span, .room-filter-icon, .housekeeping-room-icon, .periodic-report-icon, .report-card-icon) {
+  display: inline-grid;
+  place-items: center;
+  color: #8f642c;
+  opacity: 1;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.metric-card, .dashboard-card, .frontdesk-panel, .housekeeping-panel, .room-status-card, .task-log-panel, .reports-panel) {
+  animation: hms-panel-enter .35s ease-out both;
+}
+
+@keyframes hms-panel-enter {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.nav-btn, .housekeeping-nav-group > button, .frontdesk-navigation button) {
+  color: #d8e0e7 !important;
+  background: transparent !important;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.nav-btn.active, .housekeeping-nav-group > button.active, .frontdesk-navigation button.active) {
+  color: #fff !important;
+  background: linear-gradient(135deg, #b3833e, #8f642c) !important;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) {
+  --role-accent: #b3833e;
+  --role-accent-hover: #946a31;
+  --role-accent-soft: #fbf4e8;
+  --role-ink: #13283b;
+  --role-muted: #6b7b89;
+  background: #f3f6f8;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.topbar, .frontdesk-topbar) {
+  border-bottom: 1px solid #e3e9ee;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 18px rgba(19, 40, 59, .05);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.admin-sidebar, .hms-sidebar, .housekeeping-sidebar, .frontdesk-sidebar) {
+  border-right-color: #d9e2e8;
+  background: linear-gradient(180deg, #0b1f33 0%, #102f48 100%);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.sidebar-logo-section, .housekeeping-brand, .frontdesk-brand) {
+  color: #fff;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.nav-btn, .housekeeping-nav-group > button, .frontdesk-navigation button) {
+  border-radius: 10px;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.nav-btn:hover, .housekeeping-nav-group > button:hover, .frontdesk-navigation button:hover) {
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+  transform: translateX(2px);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.nav-btn.active, .housekeeping-nav-group > button.active, .frontdesk-navigation button.active) {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(195, 151, 82, .96), rgba(154, 108, 46, .96)) !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.dashboard-content, .housekeeping-content, .frontdesk-content) {
+  background: linear-gradient(180deg, #f7f9fa 0%, #f1f5f7 100%);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.metric-card, .dashboard-card, .frontdesk-panel, .housekeeping-panel, .room-status-card, .task-log-panel, .reports-panel) {
+  border: 1px solid #e1e8ed;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(19, 40, 59, .06);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(button, input, select, textarea) {
+  border-radius: 10px;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(input, select, textarea):focus {
+  border-color: #b3833e;
+  box-shadow: 0 0 0 3px rgba(179, 131, 62, .13);
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(table thead, .table-header) {
+  background: #f7f9fa;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(th) {
+  color: #617180;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+:is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.top-avatar, .frontdesk-top-avatar) {
+  color: #fff !important;
+  background: #b3833e !important;
+}
+
+@media (max-width: 650px) {
+  :is(.admin-shell, .housekeeping-shell, .frontdesk-app) :is(.admin-sidebar, .hms-sidebar, .housekeeping-sidebar, .frontdesk-sidebar) {
+    border-bottom: 1px solid #d9e2e8;
+  }
+}
+
 :is(.admin-shell, .housekeeping-shell, .frontdesk-app)
   :is(p, label, input, select, textarea, button, th, td, small, dt, dd, span):not(.housekeeping-nav-icon):not(.frontdesk-nav-icon):not(.btn-icon):not(.icon):not(.user-name):not(.user-email) {
   font-size: max(13px, .9em) !important;
@@ -23,18 +161,18 @@
   color: var(--role-accent) !important;
 }
 
-.admin-shell :is(.logo-icon-box, .nav-btn.active),
-.housekeeping-shell :is(.housekeeping-brand-mark, .housekeeping-nav-group > button.active),
-.frontdesk-app :is(.frontdesk-brand-mark, .frontdesk-navigation button.active) {
-  color: var(--role-accent) !important;
-  background: var(--role-accent-soft) !important;
-}
-
 .admin-shell .logo-icon-box,
 .housekeeping-shell .housekeeping-brand-mark,
 .frontdesk-app .frontdesk-brand-mark {
   color: #fff !important;
-  background: var(--role-accent) !important;
+  background: #b3833e !important;
+}
+
+.admin-shell .nav-btn.active,
+.housekeeping-shell .housekeeping-nav-group > button.active,
+.frontdesk-app .frontdesk-navigation button.active {
+  color: #fff !important;
+  background: linear-gradient(135deg, #b3833e, #8f642c) !important;
 }
 
 .admin-shell .nav-btn.active,

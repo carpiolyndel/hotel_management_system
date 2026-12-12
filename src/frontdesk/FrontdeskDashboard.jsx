@@ -14,6 +14,7 @@ import PeriodicReports from '../shared/PeriodicReports';
 import NotificationModal from '../shared/NotificationModal';
 import { sendReservationEmail } from '../emailService';
 import { api, flushHotelData, loadHotelData } from '../apiStorage';
+import ProfileIcon from '../shared/ProfileIcon';
 
 function formatReservationId(id) {
   const value = String(id || '').replace(/^RES-/, '');
@@ -249,6 +250,7 @@ function FrontdeskDashboard({ onLogout }) {
 
   async function addServiceCharge(id, charge) {
     try {
+      await flushHotelData();
       await api(`/api/reservations/${encodeURIComponent(id)}/service-charges`, {
         method: 'POST',
         body: JSON.stringify(charge),
@@ -306,7 +308,7 @@ function FrontdeskDashboard({ onLogout }) {
           <div className="frontdesk-topbar-actions">
             <label className="frontdesk-search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search data..." aria-label="Search dashboard data" /></label>
             <button type="button" className="frontdesk-notification-button" aria-label="Notifications">◌<span /></button>
-            <button type="button" className="frontdesk-top-avatar" onClick={() => setIsAccountSettingsOpen(true)} aria-label="Open account settings" aria-haspopup="dialog" aria-expanded={isAccountSettingsOpen}>{profile.initials}</button>
+            <button type="button" className="frontdesk-top-avatar" onClick={() => setIsAccountSettingsOpen(true)} aria-label="Open account settings" aria-haspopup="dialog" aria-expanded={isAccountSettingsOpen}><ProfileIcon /></button>
           </div>
         </header>
 
