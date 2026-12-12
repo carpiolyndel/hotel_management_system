@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Hotel Management System Business Process Management</title>
+  <desc id="desc">Swimlane business process showing the coordination of Front Desk, Hotel Management System, and Housekeeping from reservation through room availability.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#315a77"/></marker>
+    <style>
+      .h{font:700 28px Arial,sans-serif;fill:#fff}.sub{font:500 15px Arial,sans-serif;fill:#d9edff}.lane{stroke:#9abbd4;stroke-width:2}.lt{font:700 17px Arial,sans-serif;fill:#17324d}.box{fill:#fff;stroke:#4f91bd;stroke-width:2}.sys{fill:#eaf5fc;stroke:#3b83b2;stroke-width:2}.decision{fill:#fff4d9;stroke:#c6953c;stroke-width:2}.bt{font:700 15px Arial,sans-serif;fill:#17324d}.st{font:500 12px Arial,sans-serif;fill:#496174}.flow{fill:none;stroke:#315a77;stroke-width:2.5;marker-end:url(#arrow)}.dashed{fill:none;stroke:#8a6a39;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="#f6f9fc"/>
+  <rect width="1600" height="100" fill="#073d6b"/>
+  <text x="800" y="44" text-anchor="middle" class="h">HOTEL MANAGEMENT SYSTEM - BUSINESS PROCESS MANAGEMENT</text>
+  <text x="800" y="72" text-anchor="middle" class="sub">Integrated reservation, payment, check-in, checkout, and housekeeping process</text>
+
+  <rect x="30" y="125" width="1540" height="805" rx="14" fill="#fff" stroke="#80aeca" stroke-width="2"/>
+  <rect x="30" y="125" width="190" height="805" fill="#edf5fa"/>
+  <line x1="220" y1="125" x2="220" y2="930" class="lane"/>
+  <line x1="220" y1="395" x2="1570" y2="395" class="lane"/>
+  <line x1="220" y1="665" x2="1570" y2="665" class="lane"/>
+  <text x="125" y="270" text-anchor="middle" class="lt">FRONT DESK</text><text x="125" y="295" text-anchor="middle" class="st">Reservation and guest</text><text x="125" y="315" text-anchor="middle" class="st">operations</text>
+  <text x="125" y="525" text-anchor="middle" class="lt">HMS API / DATABASE</text><text x="125" y="550" text-anchor="middle" class="st">Validation, shared records,</text><text x="125" y="570" text-anchor="middle" class="st">billing and synchronization</text>
+  <text x="125" y="795" text-anchor="middle" class="lt">HOUSEKEEPING</text><text x="125" y="820" text-anchor="middle" class="st">Cleaning and room</text><text x="125" y="840" text-anchor="middle" class="st">readiness</text>
+
+  <!-- Front desk lane -->
+  <rect x="270" y="170" width="170" height="62" rx="10" class="box"/><text x="355" y="195" text-anchor="middle" class="bt">Login</text><text x="355" y="214" text-anchor="middle" class="st">JWT / RBAC</text>
+  <rect x="490" y="170" width="190" height="62" rx="10" class="box"/><text x="585" y="195" text-anchor="middle" class="bt">Check availability</text><text x="585" y="214" text-anchor="middle" class="st">Select room and dates</text>
+  <rect x="730" y="170" width="190" height="62" rx="10" class="box"/><text x="825" y="195" text-anchor="middle" class="bt">Create reservation</text><text x="825" y="214" text-anchor="middle" class="st">Guest and deposit</text>
+  <rect x="970" y="170" width="190" height="62" rx="10" class="box"/><text x="1065" y="195" text-anchor="middle" class="bt">Check in guest</text><text x="1065" y="214" text-anchor="middle" class="st">Room becomes occupied</text>
+  <rect x="1210" y="170" width="190" height="62" rx="10" class="box"/><text x="1305" y="195" text-anchor="middle" class="bt">Record payment</text><text x="1305" y="214" text-anchor="middle" class="st">Partial or full</text>
+  <path d="M440 201H490M680 201H730M920 201H970M1160 201H1210" class="flow"/>
+
+  <!-- System lane -->
+  <rect x="270" y="430" width="220" height="70" rx="10" class="sys"/><text x="380" y="458" text-anchor="middle" class="bt">Validate request</text><text x="380" y="478" text-anchor="middle" class="st">Role, dates, room, amount</text>
+  <rect x="550" y="430" width="220" height="70" rx="10" class="sys"/><text x="660" y="458" text-anchor="middle" class="bt">Save shared records</text><text x="660" y="478" text-anchor="middle" class="st">MySQL and audit log</text>
+  <rect x="830" y="430" width="220" height="70" rx="10" class="sys"/><text x="940" y="458" text-anchor="middle" class="bt">Update billing</text><text x="940" y="478" text-anchor="middle" class="st">Services, payments, balance</text>
+  <rect x="1110" y="430" width="220" height="70" rx="10" class="sys"/><text x="1220" y="458" text-anchor="middle" class="bt">Synchronize dashboards</text><text x="1220" y="478" text-anchor="middle" class="st">Admin, Front Desk, Reports</text>
+  <path d="M585 232V430M825 232V430M1065 232V430M1305 232V430" class="dashed"/>
+  <path d="M490 465H550M770 465H830M1050 465H1110" class="flow"/>
+
+  <polygon points="1380,430 1490,465 1380,500 1270,465" class="decision"/><text x="1380" y="460" text-anchor="middle" class="bt">Checkout?</text><text x="1380" y="478" text-anchor="middle" class="st">Stay completed</text>
+  <path d="M1330 465H1270" class="flow"/>
+  <text x="1410" y="420" class="st">Yes</text>
+
+  <!-- Housekeeping lane -->
+  <rect x="270" y="710" width="220" height="70" rx="10" class="box"/><text x="380" y="738" text-anchor="middle" class="bt">Create dirty-room task</text><text x="380" y="758" text-anchor="middle" class="st">Room status = DIRTY</text>
+  <rect x="550" y="710" width="220" height="70" rx="10" class="box"/><text x="660" y="738" text-anchor="middle" class="bt">View pending task</text><text x="660" y="758" text-anchor="middle" class="st">Housekeeping dashboard</text>
+  <rect x="830" y="710" width="220" height="70" rx="10" class="box"/><text x="940" y="738" text-anchor="middle" class="bt">Clean room</text><text x="940" y="758" text-anchor="middle" class="st">Record cleaning details</text>
+  <polygon points="1170,700 1290,745 1170,790 1050,745" class="decision"/><text x="1170" y="740" text-anchor="middle" class="bt">Completed?</text><text x="1170" y="758" text-anchor="middle" class="st">Yes / maintenance</text>
+  <rect x="1330" y="710" width="190" height="70" rx="10" class="sys"/><text x="1425" y="738" text-anchor="middle" class="bt">Room available</text><text x="1425" y="758" text-anchor="middle" class="st">Sync all dashboards</text>
+  <path d="M380 500V710M490 745H550M770 745H830M1050 745H1050" class="dashed"/>
+  <path d="M1290 745H1330" class="flow"/>
+  <path d="M1170 790V850H940V780" class="flow"/>
+  <text x="1200" y="840" class="st">No: maintenance / continue task</text>
+  <path d="M1425 710V610H1220V500" class="dashed"/>
+  <text x="1240" y="600" class="st">Updated room status</text>
+
+  <rect x="270" y="850" width="1060" height="45" rx="10" fill="#f7f0df" stroke="#c6953c" stroke-width="2"/>
+  <text x="800" y="878" text-anchor="middle" class="st">Business result: one transaction updates reservation, bill, payment, room status, housekeeping task, and reports.</text>
+</svg>

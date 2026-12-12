@@ -41,6 +41,12 @@ function getDateKey(value) {
   return String(value || '').slice(0, 10);
 }
 
+function normalizeCheckInPaymentStatus(value) {
+  if (value === 'Paid in full' || value === 'Paid') return 'Paid';
+  if (value === 'Deposit paid' || value === 'Partial') return 'Partial';
+  return 'Pending';
+}
+
 function FrontdeskDashboard({ onLogout }) {
   const [activePage, setActivePage] = useState('Dashboard');
   const [isAccountSettingsOpen, setIsAccountSettingsOpen] = useState(false);
@@ -174,14 +180,15 @@ function FrontdeskDashboard({ onLogout }) {
     if (status === 'In-House') {
       try {
         await flushHotelData();
-        await api('/api/checkin', { method: 'POST', body: JSON.stringify({ reservationId: id, paymentStatus: checkInDetails.paymentStatus || 'Pending', paymentMethod: checkInDetails.paymentMethod || '', paymentReference: checkInDetails.paymentReference || '' }) });
+        const paymentStatus = normalizeCheckInPaymentStatus(checkInDetails.paymentStatus);
+        await api('/api/checkin', { method: 'POST', body: JSON.stringify({ reservationId: id, paymentStatus, paymentMethod: checkInDetails.paymentMethod || '', paymentReference: checkInDetails.paymentReference || '' }) });
         await loadHotelData();
       } catch (error) {
         setNotice(`Unable to check in ${reservation.guest}: ${error.message}`);
         return;
       }
     }
-    setReservations((current) => current.map((entry) => entry.id === id ? { ...entry, ...checkInDetails, status } : entry));
+    setReservations((current) => current.map((entry) => entry.id === id ? { ...entry, ...checkInDetails, paymentStatus: status === 'In-House' ? normalizeCheckInPaymentStatus(checkInDetails.paymentStatus) : checkInDetails.paymentStatus, status } : entry));
     if (status === 'In-House') {
       setRooms((current) => current.map((room) => room.number === reservation.room ? { ...room, status: 'Occupied', label: 'IN-HOUSE' } : room));
     } else if (status === 'Checked-Out') {

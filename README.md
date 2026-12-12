@@ -20,6 +20,8 @@ A web-based hotel management system for managing rooms, guests, reservations, bi
 - React frontend
 - Node.js backend API
 - MySQL 8.0+ database
+- Optional Redis cache integration
+- Optional RabbitMQ event integration
 - MySQL Workbench for database administration
 
 ## Requirements
@@ -50,6 +52,8 @@ A web-based hotel management system for managing rooms, guests, reservations, bi
    ```
 
    Keep `.env` private. It must not be uploaded to GitHub.
+
+Redis and RabbitMQ are optional. Keep `REDIS_ENABLED=false` and `RABBITMQ_ENABLED=false` for the default in-memory local mode. To enable them, install and start the services, then set the corresponding flags to `true` in `.env`. If either service is unavailable, the backend automatically falls back to the in-memory adapter.
 
 ## Running the System
 
